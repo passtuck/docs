@@ -1,7 +1,7 @@
 ---
 title: "Import from Dashlane"
 description: "Dashlane exports data as a ZIP archive with several CSV files. To move over you need the logins file; notes can be imported as a second step."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why can’t I upload the whole Dashlane ZIP archive?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It contains several tables in different formats: logins, notes, cards, personal info. Upload them one at a time so each table is imported correctly.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a Dashlane export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in Dashlane after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Dashlane account.\"}}]}"]]
+head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why can’t I upload the whole Dashlane ZIP archive?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It contains several tables in different formats: logins, notes, cards, personal info. Upload them one at a time so each table is imported correctly.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a Dashlane export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in Dashlane after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Dashlane account.\"}}, {\"@type\": \"Question\", \"name\": \"Will items already in Passtuck change?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The import only adds new items to a new or selected folder. Existing items are never overwritten.\"}}, {\"@type\": \"Question\", \"name\": \"Can I import for the whole team at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.\"}}]}"]]
 ---
 
 # Import from Dashlane
@@ -10,7 +10,7 @@ Dashlane exports data as a ZIP archive with several CSV files. To move over you 
 
 **File:** `.csv` · ~3 min
 
-## How to export
+## How to export from Dashlane
 
 1. **Open Dashlane in the browser.** Sign in at app.dashlane.com or open the web app through the extension.
 2. **Settings → Export data.** Open My account → Settings → Export data.
@@ -20,7 +20,6 @@ Dashlane exports data as a ZIP archive with several CSV files. To move over you 
 ::: tip Tip
 Import credentials.csv first, then securenotes.csv if needed — into the same or a separate folder.
 :::
-
 
 ## Import into Passtuck
 
@@ -55,3 +54,12 @@ Yes. The file is read and encrypted right in your browser, before anything is se
 ### What happens to my passwords in Dashlane after the move?
 
 Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Dashlane account.
+
+### Will items already in Passtuck change?
+
+No. The import only adds new items to a new or selected folder. Existing items are never overwritten.
+
+### Can I import for the whole team at once?
+
+Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.
+

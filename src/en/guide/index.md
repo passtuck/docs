@@ -1,63 +1,46 @@
 ---
 title: "What is Passtuck"
-description: "Passtuck is an end-to-end encrypted password manager for teams. Overview, features and how the product works."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How is Passtuck different from a regular password manager?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It’s built for teams: passwords live in projects and folders, everyone has a role, important changes go through approval, access can be granted for a limited time, and when someone leaves you get a report of what to change.\"}}, {\"@type\": \"Question\", \"name\": \"How do change approvals work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An edit or deletion of an important item isn’t applied right away: an admin sees it and approves or rejects it. That way nobody breaks access to a client account by accident or on purpose.\"}}, {\"@type\": \"Question\", \"name\": \"What is a password request link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You send a client or colleague a link, and they enter the password in a form without signing up. The data is encrypted in their browser and lands straight in the right folder.\"}}, {\"@type\": \"Question\", \"name\": \"Are all features available on the free plan?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, every plan has the same features. Plans differ in limits, not in capabilities.\"}}]}"]]
+description: "Passtuck is a password manager for teams and for yourself: a shared encrypted vault for logins, servers, cards and 2FA codes, with roles, access control and an activity log."
 ---
 
 # What is Passtuck
 
-Passtuck keeps a team's passwords, hosting credentials, SSH keys and other secrets in one place, with access controlled per group and per folder. Everything is encrypted on the user's device before it leaves it. The server stores ciphertext, enforces permissions, keeps an audit log and pushes live updates, but it never sees a password, a note or a folder name in plain text.
+Passtuck is a password manager for teams and for personal use. Logins, hosting and server access, SSH keys, databases, bank cards, notes and 2FA codes live in one place, and you decide which colleague sees what.
 
-The server is a single static Go binary backed by PostgreSQL. It can also serve the built web client, so one small container runs the whole product.
+Everything is encrypted on your device before it goes over the network. We only store encrypted data and cannot read your passwords, even if we wanted to.
 
-> **Open source.** Passtuck is free software under the [GNU AGPL-3.0](https://github.com/passtuck/backend-go/blob/main/LICENSE). Anyone can read, run, change and self-host it. The other parts live in [app](https://github.com/passtuck/app) (web client and all client-side cryptography), [extension](https://github.com/passtuck/extension) and [download](https://github.com/passtuck/download) (desktop app).
+## Key ideas
 
-## Features
+| Term | What it is |
+|---|---|
+| **Team (space)** | A shared safe with its own members, folders, roles and plan. You can be in several teams at once and switch between them: work, clients, family. |
+| **Folder** | A set of entries grouped by meaning: "Website", "Social media", "Servers". Every folder has its own encryption key and its own access settings. |
+| **Group** | Combines several folders, for example per client. Access given to a group applies to all its folders. |
+| **Entry** | One set of data: a login with a password, a server, a card, a note and so on. It has a name, fields, notes and tags. |
+| **Master password** | The only password you need to remember. It opens your vault. We do not know it and cannot reset it. |
+| **Recovery key** | A spare key that lets you set a new master password if you forget the old one. |
 
-**Vault**
-- Folders and groups of folders, nine entry types: logins, hosting, SSH, FTP, databases, domains, CMS, social accounts, notes
-- Tags, favorites and search across all folders
-- Trash with 30-day retention, restore and permanent deletion
-- Bulk import from Bitwarden, 1Password, LastPass, Chrome, Firefox, Proton Pass, KeePass, Dashlane and CSV
-- Encrypted and plain exports
-- One-time links that let outsiders submit credentials straight into a folder
+## What Passtuck can do
 
-**Teams and access**
-- Several teams per account, members added by email
-- Custom roles with team-level permissions
-- Per-group and per-folder grants for roles or individual members, plus "selected people only" folders
-- Change approval: edits, moves and deletions by members wait for an approver before they apply
-- Offboarding report that lists every entry a removed member could see, with "rotate" or "checked" follow-up
+- **Vault:** 10 entry types, a password generator, 2FA codes right in the entry, tags, favorites, search across the whole team.
+- **Team:** inviting colleagues, roles with detailed permissions, access to single folders and groups, temporary access.
+- **Control:** an activity log (who viewed, copied and changed what), change approval, an offboarding report when someone leaves.
+- **Account protection:** two-factor authentication, backup codes, a recovery key, quick unlock with a PIN or passkey, auto-lock, a list of sessions.
+- **Password check:** weak, reused, old and breached passwords.
+- **Request by link:** a client or colleague fills in a form without signing up, and the data lands in your folder already encrypted.
+- **Import and export:** move from Bitwarden, 1Password, LastPass, browsers and more; back up to an encrypted file.
 
-**Account security**
-- The master password never leaves the device; the server only sees a derived authentication hash
-- TOTP two-factor authentication with one-time backup codes, optionally required for a whole team
-- Recovery key that resets a forgotten master password without losing data
-- Server-side sessions with a device list and "sign out everywhere"
-- Quick unlock on trusted devices with a PIN, a TOTP code or one click
-- Password health report: weak, reused and old passwords, plus breach checks through Have I Been Pwned using k-anonymity
+## Where it works
 
-**Operations**
-- Full audit log with filters by member, action and period
-- Real-time updates over server-sent events
-- Schema migrations on start, compatible with existing databases
-- Hourly cleanup of expired trash and sessions
-- Website icons fetched and cached by the server, with protection against server-side request forgery
+- **Web app**: [app.passtuck.com](https://app.passtuck.com) in any modern browser, including on your phone.
+- **Desktop app**: Windows, macOS and Linux. [Details](../apps/desktop.md)
+- **Browser extension**: fills passwords on websites and offers to save new ones. [Details](../apps/extension.md)
+- **Telegram**: the [@passtuckbot](https://t.me/passtuckbot) bot opens your vault as a mini app. [Details](../apps/telegram.md)
 
-## FAQ
+They all use one account and stay in sync.
 
-### How is Passtuck different from a regular password manager?
+## Where to start
 
-It’s built for teams: passwords live in projects and folders, everyone has a role, important changes go through approval, access can be granted for a limited time, and when someone leaves you get a report of what to change.
-
-### How do change approvals work?
-
-An edit or deletion of an important item isn’t applied right away: an admin sees it and approves or rejects it. That way nobody breaks access to a client account by accident or on purpose.
-
-### What is a password request link?
-
-You send a client or colleague a link, and they enter the password in a form without signing up. The data is encrypted in their browser and lands straight in the right folder.
-
-### Are all features available on the free plan?
-
-Yes, every plan has the same features. Plans differ in limits, not in capabilities.
+1. [Create an account and set up protection](./start.md).
+2. [Move your passwords](../import/) from a browser or another manager.
+3. [Invite colleagues](../team/members.md) and [set up access](../team/access.md).

@@ -1,27 +1,26 @@
 ---
 title: "Telegram bot"
-description: "The @passtuckbot bot opens your Passtuck vault in Telegram as a mini app."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What can @passtuckbot do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It opens your Passtuck vault right in Telegram as a mini app, shows your account and plan status, and lets you message support without looking for an email address.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to open passwords in Telegram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The mini app works like the web app: data is decrypted on your device after you enter your master password. Neither Telegram nor the bot sees your passwords.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need a separate account?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Connect Telegram in Passtuck: Settings → Profile → Telegram. The bot opens the same vault you have on your other devices.\"}}, {\"@type\": \"Question\", \"name\": \"How much does the bot cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The bot is free and works with any Passtuck plan, including the free one.\"}}]}"]]
+description: "The @passtuckbot bot opens your Passtuck vault in Telegram as a mini app and lets you message support. How to connect and sign in."
 ---
 
 # Telegram bot
 
-Open the bot: [@passtuckbot](https://t.me/passtuckbot).
+The [@passtuckbot](https://t.me/passtuckbot) bot opens your vault right in Telegram as a mini app, shows your account and plan, and lets you message support without looking for an email address. The bot is free and works with every plan.
 
-## FAQ
+## Connect
 
-### What can @passtuckbot do?
+1. In Passtuck open **Settings → Profile → Telegram → Connect Telegram**.
+2. The bot opens in a new tab. Tap **Start** and confirm your phone number with the button in the bot.
+3. Or send the bot the code Passtuck shows. The code is valid for 10 minutes.
 
-It opens your Passtuck vault right in Telegram as a mini app, shows your account and plan status, and lets you message support without looking for an email address.
+The phone number confirms that the account owner is the one connecting Telegram, and helps support find you faster. Telegram shares only your own account's number, and only after you tap "Share phone number".
 
-### Is it safe to open passwords in Telegram?
+To disconnect: **Settings → Profile → Telegram → Disconnect**.
 
-Yes. The mini app works like the web app: data is decrypted on your device after you enter your master password. Neither Telegram nor the bot sees your passwords.
+## Signing in on Telegram
 
-### Do I need a separate account?
+Once connected, signing in is simpler: the master password is enough, no email or 2FA code needed, because Telegram has already confirmed it's you. For quick unlock on Telegram use a PIN: Telegram doesn't support passkeys.
 
-No. Connect Telegram in Passtuck: Settings → Profile → Telegram. The bot opens the same vault you have on your other devices.
+## Security
 
-### How much does the bot cost?
-
-The bot is free and works with any Passtuck plan, including the free one.
+The mini app works just like the web app: data is decrypted on your device after you enter the master password. Neither the bot nor Telegram can see your passwords.

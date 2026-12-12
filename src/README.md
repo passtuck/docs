@@ -1,37 +1,30 @@
 ---
 home: true
 title: "Документація Passtuck"
-description: "Документація Passtuck: менеджер паролів для команд із наскрізним шифруванням. Застосунки, імпорт, безпека, власний сервер і API."
+description: "Посібник користувача Passtuck: як зберігати паролі, працювати з командою, налаштувати доступи, захистити акаунт і перенести дані з інших менеджерів."
 heroImage: /logo-light.svg
 heroImageDark: /logo-dark.svg
 heroText: Passtuck Docs
-tagline: "Менеджер паролів для команд із наскрізним шифруванням."
+tagline: "Усе про роботу з Passtuck: від першого запису до команди на сотню людей."
 actions:
-  - text: "Почати"
-    link: /guide/
+  - text: Почати
+    link: /guide/start.html
     type: primary
-  - text: "Для розробників"
-    link: /dev/
+  - text: Що таке Passtuck
+    link: /guide/
     type: secondary
 features:
-  - title: "Застосунки"
-    details: "Веб, Windows, macOS, Linux, розширення для Chrome і Firefox та Telegram-бот."
-  - title: "Імпорт"
-    details: "Переїзд з Bitwarden, 1Password, LastPass, KeePass, браузерів та інших за кілька хвилин."
-  - title: "Безпека"
-    details: "Шифрування на пристрої: сервер бачить лише шифротекст."
-  - title: "Часті питання"
-    details: "Відповіді про тарифи, команди, доступи, акаунт і відновлення."
-  - title: "Власний сервер"
-    details: "Один Go-бінарник і PostgreSQL. Docker-образ на 24 МБ."
-  - title: "Відкритий код"
-    details: "Сервер, вебклієнт, розширення й десктоп під AGPL-3.0."
-footer: AGPL-3.0 · © 2026 Passtuck
+  - title: Сховище
+    details: Папки й групи, 10 типів записів, генератор паролів, коди 2FA, пошук і кошик.
+  - title: Команда
+    details: Запрошення, ролі, доступ до окремих папок, тимчасовий доступ, підтвердження змін і журнал.
+  - title: Безпека акаунта
+    details: 2FA, резервні коди, ключ відновлення, PIN-код і passkey, сеанси й автоблокування.
+  - title: Імпорт
+    details: Переїзд з Bitwarden, 1Password, LastPass, KeePass, браузерів та інших за кілька хвилин.
+  - title: Застосунки
+    details: Веб-версія, Windows, macOS, Linux, розширення для браузера й бот у Telegram.
+  - title: Питання й відповіді
+    details: Тарифи, оплата, відновлення доступу й інші часті питання.
+footer: © 2026 Passtuck · passtuck.com
 ---
-
-- [Застосунки](/apps/desktop.md)
-- [Імпорт](/import/)
-- [Безпека](/security/)
-- [Часті питання](/faq/)
-- [Власний сервер](/dev/self-hosting.md)
-- [Відкритий код](/dev/)

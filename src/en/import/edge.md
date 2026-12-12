@@ -1,7 +1,7 @@
 ---
 title: "Import from Edge"
 description: "Microsoft Edge exports saved passwords to CSV in a minute. Logins and passwords move to Passtuck, and the extension starts filling them in."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Will passwords from my Microsoft account be included?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, if sync is on in Edge: the export contains all profile passwords, including those from other devices.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a Edge export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in Edge after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Microsoft Edge account.\"}}]}"]]
+head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Will passwords from my Microsoft account be included?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, if sync is on in Edge: the export contains all profile passwords, including those from other devices.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a Edge export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in Edge after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Microsoft Edge account.\"}}, {\"@type\": \"Question\", \"name\": \"Will items already in Passtuck change?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The import only adds new items to a new or selected folder. Existing items are never overwritten.\"}}, {\"@type\": \"Question\", \"name\": \"Can I import for the whole team at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.\"}}]}"]]
 ---
 
 # Import from Edge
@@ -10,7 +10,7 @@ Microsoft Edge exports saved passwords to CSV in a minute. Logins and passwords 
 
 **File:** `.csv` · ~1 min
 
-## How to export
+## How to export from Microsoft Edge
 
 1. **Open passwords in Edge.** Paste edge://wallet/passwords into the address bar or open Settings → Profiles → Passwords.
 2. **More actions.** Click “⋯” (More actions) next to the password list heading.
@@ -49,3 +49,12 @@ Yes. The file is read and encrypted right in your browser, before anything is se
 ### What happens to my passwords in Edge after the move?
 
 Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Microsoft Edge account.
+
+### Will items already in Passtuck change?
+
+No. The import only adds new items to a new or selected folder. Existing items are never overwritten.
+
+### Can I import for the whole team at once?
+
+Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.
+

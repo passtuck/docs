@@ -10,7 +10,7 @@ Export your Bitwarden vault to JSON and upload the file to Passtuck. Logins, 2FA
 
 **File:** `.json` · ~2 min
 
-## How to export
+## How to export from Bitwarden
 
 1. **Open the web vault.** Sign in at vault.bitwarden.com (or vault.bitwarden.eu if you have a European account). The desktop app works too: File → Export vault.
 2. **Tools → Export vault.** In the left menu open Tools and choose Export vault. For an organization, select its name in the “Export from” field.
@@ -20,7 +20,6 @@ Export your Bitwarden vault to JSON and upload the file to Passtuck. Logins, 2FA
 ::: tip Tip
 If you have both a personal vault and an organization, make two exports and import them into different Passtuck folders.
 :::
-
 
 ## Import into Passtuck
 
@@ -69,3 +68,4 @@ No. The import only adds new items to a new or selected folder. Existing items a
 ### Can I import for the whole team at once?
 
 Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.
+

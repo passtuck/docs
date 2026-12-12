@@ -1,7 +1,7 @@
 ---
 title: "Import from Safari"
 description: "Passwords from Safari and iCloud Keychain export to CSV on a Mac — together with 2FA codes. Then into Passtuck as one file."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What if I only have Windows and iCloud?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The iCloud for Windows app doesn’t support exporting passwords. You’ll need a Mac, or access to one for at least a few minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a Safari export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in Safari after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Safari and Apple Passwords account.\"}}]}"]]
+head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What if I only have Windows and iCloud?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The iCloud for Windows app doesn’t support exporting passwords. You’ll need a Mac, or access to one for at least a few minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a Safari export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in Safari after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Safari and Apple Passwords account.\"}}, {\"@type\": \"Question\", \"name\": \"Will items already in Passtuck change?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The import only adds new items to a new or selected folder. Existing items are never overwritten.\"}}, {\"@type\": \"Question\", \"name\": \"Can I import for the whole team at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.\"}}]}"]]
 ---
 
 # Import from Safari
@@ -10,7 +10,7 @@ Passwords from Safari and iCloud Keychain export to CSV on a Mac — together wi
 
 **File:** `.csv` · ~2 min
 
-## How to export
+## How to export from Safari and Apple Passwords
 
 1. **Open Passwords on your Mac.** In macOS Sequoia and later, open the Passwords app. In macOS Sonoma — Safari → File menu.
 2. **Export.** In the Passwords app: File → Export All Passwords to File…. In Safari: File → Export → Passwords….
@@ -20,7 +20,6 @@ Passwords from Safari and iCloud Keychain export to CSV on a Mac — together wi
 ::: tip Tip
 iPhone and iPad can’t export passwords — do it on a Mac signed in with the same Apple ID.
 :::
-
 
 ## Import into Passtuck
 
@@ -54,3 +53,12 @@ Yes. The file is read and encrypted right in your browser, before anything is se
 ### What happens to my passwords in Safari after the move?
 
 Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your Safari and Apple Passwords account.
+
+### Will items already in Passtuck change?
+
+No. The import only adds new items to a new or selected folder. Existing items are never overwritten.
+
+### Can I import for the whole team at once?
+
+Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.
+

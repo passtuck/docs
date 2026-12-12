@@ -1,31 +1,57 @@
 ---
 title: "Browser extension"
-description: "The Passtuck extension for Chrome and Firefox: autofill, saving passwords, generator and 2FA codes."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which browsers does the extension support?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The extension is already available for Firefox. The version for Chrome and Chromium browsers (Edge, Brave, Opera) is coming soon — until then, use the desktop app or the web app.\"}}, {\"@type\": \"Question\", \"name\": \"Does the extension expose my passwords to the server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The extension decrypts items right in your browser. As with the web app, only ciphertext reaches the server.\"}}, {\"@type\": \"Question\", \"name\": \"Does the extension fill 2FA codes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If an item has a 2FA secret, the extension shows the current code and types it into the site’s field after the username and password.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need a separate account for the extension?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You sign in with the same Passtuck account as in the web app or desktop app and see the same projects and folders.\"}}]}"]]
+description: "The Passtuck extension fills logins and passwords on websites, offers to save new ones, generates passwords and reads 2FA QR codes."
 ---
 
 # Browser extension
 
-The extension fills logins from your Passtuck vault, saves new passwords as you sign in, generates strong passwords and reads TOTP QR codes from the page.
+The extension fills the username, password and 2FA code on sign-in pages, offers to save a new password when you sign up, and shows your whole vault in a browser popup.
 
-- Credentials are decrypted inside the extension; web pages never see the vault.
-- Autofill only works on the site saved in the entry, needs a click from you and, on plain `http://`, only fills entries saved with an `http://` address.
-- The extension is linked to your account from the web app with a one-time key exchange; your master password is never typed into it.
+## Install
 
-## FAQ
+- **Firefox**: [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/passtuck/).
+- **Chrome** and Chromium browsers (Edge, Brave, Opera): coming soon. Until then use the [desktop app](./desktop.md) or the web app.
 
-### Which browsers does the extension support?
+## Connect it to your account
 
-The extension is already available for Firefox. The version for Chrome and Chromium browsers (Edge, Brave, Opera) is coming soon — until then, use the desktop app or the web app.
+1. Click the Passtuck icon in the browser toolbar → **Sign in via the web app**.
+2. The Passtuck web app opens. Sign in if you haven't yet.
+3. Confirm the connection: **Continue**.
 
-### Does the extension expose my passwords to the server?
+You never type your master password into the extension. Confirm only if you just clicked "Sign in" in the extension yourself. You can revoke access in the [session list](../account/sessions.md), where the extension shows as "Browser extension".
 
-No. The extension decrypts items right in your browser. As with the web app, only ciphertext reaches the server.
+## Fill a password
 
-### Does the extension fill 2FA codes?
+- **Menu next to the field.** On a sign-in page a Passtuck icon appears next to the username field; click it and pick an entry.
+- **Extension popup.** Click the toolbar icon: **For this site** is at the top, and **Fill** enters the data.
 
-Yes. If an item has a 2FA secret, the extension shows the current code and types it into the site’s field after the username and password.
+If the entry has a 2FA key, the extension shows the current code and fills it after the username and password.
 
-### Do I need a separate account for the extension?
+### When the extension won't fill
 
-No. You sign in with the same Passtuck account as in the web app or desktop app and see the same projects and folders.
+For your safety Passtuck:
+
+- fills only on the site whose address is saved in the entry, so a fake page gets nothing;
+- fills only after you click, never by itself;
+- on pages without a secure connection (`http://`) fills only entries whose address is also saved with `http://`.
+
+If the page changed after you opened the popup, open the extension again.
+
+## Save a new password
+
+When you sign in or sign up on a site, the extension offers to **Save** the login or **Update** the password. Pick a folder and click **Save**. If your team has [change approval](../team/approvals.md) on, the entry is sent for approval.
+
+## Extension popup
+
+- search across all entries, filter by type and folder, sort (recent, by name, newest, oldest);
+- view an entry, copy fields, 2FA codes, favorites;
+- create a new entry and **generate a strong password**;
+- the **lock**, to lock the extension.
+
+## Read a 2FA QR code
+
+When a service shows a QR code to set up 2FA, choose **Scan QR code on the page** in the extension and draw around the code with the mouse. The key goes into the entry; there is no need to keep the QR code.
+
+## Offline
+
+If the server can't be reached, the extension shows a saved copy of your entries marked **Offline**. Entries can't be changed in this mode.

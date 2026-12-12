@@ -5,27 +5,28 @@ import { defineUserConfig } from 'vuepress'
 
 const hostname = 'https://docs.passtuck.com'
 const imports = ['bitwarden', '1password', 'lastpass', 'chrome', 'edge', 'firefox', 'safari', 'proton-pass', 'keepass', 'dashlane', 'nordpass']
-const faq = ['general', 'security', 'team', 'plans', 'apps', 'account', 'compare', 'segments', 'tools']
 
 const sidebar = (p: string, t: Record<string, string>) => [
-  { text: t.start, children: [`${p}guide/`, `${p}apps/desktop.md`, `${p}apps/extension.md`, `${p}apps/telegram.md`] },
-  { text: t.import, collapsible: true, children: [`${p}import/`, ...imports.map(s => `${p}import/${s}.md`)] },
-  { text: t.security, children: [`${p}security/`, `${p}security/policy.md`] },
-  { text: t.faq, collapsible: true, children: faq.map(s => `${p}faq/${s}.md`) },
-  { text: t.dev, children: [`${p}dev/`, `${p}dev/self-hosting.md`, `${p}dev/architecture.md`, `${p}dev/api.md`, `${p}dev/server.md`, `${p}dev/web-client.md`, `${p}dev/extension.md`, `${p}dev/desktop.md`, `${p}dev/contributing.md`, `${p}dev/code-of-conduct.md`] },
+  { text: t.start, children: [`${p}guide/`, `${p}guide/start.md`] },
+  { text: t.vault, children: [`${p}vault/folders.md`, `${p}vault/items.md`, `${p}vault/requests.md`, `${p}vault/report.md`, `${p}vault/trash.md`] },
+  { text: t.team, children: [`${p}team/members.md`, `${p}team/roles.md`, `${p}team/access.md`, `${p}team/approvals.md`, `${p}team/log.md`, `${p}team/settings.md`] },
+  { text: t.account, children: [`${p}account/two-factor.md`, `${p}account/unlock.md`, `${p}account/recovery.md`, `${p}account/sessions.md`, `${p}account/profile.md`] },
+  { text: t.apps, children: [`${p}apps/web.md`, `${p}apps/desktop.md`, `${p}apps/extension.md`, `${p}apps/telegram.md`] },
+  { text: t.import, collapsible: true, children: [`${p}import/`, `${p}import/export.md`, ...imports.map(s => `${p}import/${s}.md`)] },
+  { text: t.more, children: [`${p}security/`, `${p}plans.md`, `${p}faq.md`, `${p}open-source.md`] },
 ]
 
 const navbar = (p: string, t: Record<string, string>) => [
-  { text: t.start, link: `${p}guide/` },
-  { text: t.import, link: `${p}import/` },
+  { text: t.start, link: `${p}guide/start.html` },
+  { text: t.team, link: `${p}team/members.html` },
   { text: t.security, link: `${p}security/` },
-  { text: t.faq, link: `${p}faq/` },
-  { text: t.dev, link: `${p}dev/` },
+  { text: t.import, link: `${p}import/` },
+  { text: t.faq, link: `${p}faq.html` },
   { text: 'passtuck.com', link: p === '/' ? 'https://passtuck.com' : 'https://passtuck.com/en' },
 ]
 
-const uk = { start: 'Початок', import: 'Імпорт', security: 'Безпека', faq: 'Питання', dev: 'Розробникам' }
-const en = { start: 'Get started', import: 'Import', security: 'Security', faq: 'FAQ', dev: 'Developers' }
+const uk = { start: 'Початок', vault: 'Сховище', team: 'Команда', account: 'Акаунт і безпека', apps: 'Застосунки', import: 'Імпорт і експорт', more: 'Інше', security: 'Безпека', faq: 'Питання' }
+const en = { start: 'Get started', vault: 'Vault', team: 'Team', account: 'Account and security', apps: 'Apps', import: 'Import and export', more: 'More', security: 'Security', faq: 'FAQ' }
 
 export default defineUserConfig({
   lang: 'uk-UA',
@@ -47,6 +48,7 @@ export default defineUserConfig({
     repo: 'passtuck',
     repoLabel: 'GitHub',
     contributors: false,
+    editLink: false,
     themePlugins: {
       seo: { canonical: hostname, fallBackImage: `${hostname}/og.png`, author: { name: 'Passtuck', url: 'https://passtuck.com' } },
       sitemap: {},

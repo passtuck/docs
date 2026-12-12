@@ -1,61 +1,63 @@
 ---
-title: "Security model"
-description: "How Passtuck encrypts data: Argon2id, HKDF, AES-256-GCM, ECDH P-256 and ML-KEM-768. What the server sees and what it cannot."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can Passtuck read my passwords?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Data is encrypted on your device with a key derived from your master password, and the server only receives ciphertext — including item names and notes. That’s the zero-knowledge principle.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if the server is hacked?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An attacker only gets encrypted data. It can’t be decrypted without your master password: the key is derived with Argon2id, so even guessing simple passwords is very slow.\"}}, {\"@type\": \"Question\", \"name\": \"Why post-quantum encryption?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Encrypted traffic can be recorded today and attacked later with a quantum computer. ECDH P-256 + ML-KEM-768 key exchange protects sharing against that kind of attack too.\"}}, {\"@type\": \"Question\", \"name\": \"What if I forget my master password?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use the recovery key Passtuck gives you at sign-up. We can’t reset your master password for you — which is exactly why nobody but you can read your data.\"}}]}"]]
+title: "How Passtuck protects your data"
+description: "In plain words: how Passtuck encrypts passwords on your device, what the server can and cannot see, and what happens if the server is hacked."
 ---
 
-# Security model
+# How Passtuck protects your data
 
-| Step | Where it happens | What the server receives |
-|---|---|---|
-| Master password → Argon2id (64 MiB, 3 passes) → HKDF | Client | Nothing |
-| HKDF → `authHash` | Client | `authHash`, stored as scrypt |
-| HKDF → `encKey` → encrypts the random 256-bit user key | Client | Encrypted user key |
-| ECDH P-256 key pair, private key encrypted with the user key | Client | Public key and encrypted private key |
-| Random key per team and per folder, sealed to each member's public key | Client | Sealed keys |
-| Every entry: AES-256-GCM with additional data bound to its ID | Client | Ciphertext only |
+## The main point
 
-**The server can see** email addresses, team names, membership and permissions, timestamps, IP addresses in the audit log, and the size of encrypted blobs.
+**Your entries are encrypted on your device before they go over the network.** Our server receives only encrypted data and we don't have the key to it. Neither we, nor the hosting provider, nor an attacker with a copy of the database can read your passwords.
 
-**The server cannot see** master passwords, entry names, fields, notes, folder and group names, tags, exported files or recovery keys.
+## How it works
 
-**Further protections**
-- Login, registration and recovery are rate limited per address; three failed quick-unlock attempts revoke the device.
-- TOTP codes cannot be replayed and backup codes are single use.
-- Tokens are bound to server-side sessions and can be revoked at any time.
-- Strict Content Security Policy, `X-Frame-Options: DENY` and `no-store` caching for API responses.
-- The icon fetcher resolves names itself and refuses private, loopback and link-local addresses, including through redirects.
+1. **Your master password never leaves your device.** The encryption key is derived from it right there. The server only receives a check value from which the password cannot be recovered.
+2. **Every entry is encrypted separately** with AES-256, the proven algorithm used to protect banking and government data.
+3. **Every folder has its own key.** When a folder is opened to you, its key is passed to you encrypted so that only you can open it. When access is taken away, the key is revoked.
+4. **Protection for the future.** Keys you share with your team are protected by two algorithms at once, a classic one and a post-quantum one (the NIST ML-KEM standard). Data stolen today can't be decrypted years from now, when powerful quantum computers appear.
 
-A full database leak exposes no vault contents. The client-side cryptography lives in the web client repository.
+## What the server sees
 
-**Known limits**
-- Quick unlock (PIN, TOTP, passkey or one click) keeps the user key on the device, encrypted with a per-device secret that the server stores and returns after the check. Someone who holds both a database copy and that device's browser profile can open the vault without the master password. Removing the device in settings, or changing the master password, deletes the secret on the server.
-- Public keys of other members come from the server. A compromised server could hand out its own key when a folder is shared; members can compare key fingerprints in settings to rule this out.
-
-| Step | Algorithm |
+| Sees | Doesn't see |
 |---|---|
-| Master password → master key | Argon2id, 64 MiB, 3 passes |
-| Master key → encryption key and login hash | HKDF-SHA-256 |
-| Every entry, folder and group name | AES-256-GCM, bound to its ID |
-| Sharing keys with team members | ECDH P-256 + ML-KEM-768 (post-quantum hybrid) |
-| Recovery key | 160 random bits, HKDF |
+| Your account email | Your master password |
+| Team names, members and their roles | Names of entries, folders and groups |
+| Who gave access to whom | Usernames, passwords, website addresses |
+| When and by whom entries changed | Notes, tags, 2FA codes, cards |
+| IP addresses in the activity log | Your recovery key |
+| Size of the encrypted data | Contents of exported files |
 
-The code lives in [`src/core`](https://github.com/passtuck/app/tree/main/src/core). It has no dependencies besides the Web Crypto API, `hash-wasm` for Argon2id and `@noble/post-quantum` for ML-KEM.
+If [site icons](../account/profile.md#appearance) are on, the server learns the domains it fetches icons for. You can turn this off.
 
-## FAQ
+## What if the server is hacked
 
-### Can Passtuck read my passwords?
+The attacker gets only ciphertext. It can't be decrypted without users' master passwords. That's why your master password should be long, used nowhere else, and your account protected with [2FA](../account/two-factor.md).
 
-No. Data is encrypted on your device with a key derived from your master password, and the server only receives ciphertext — including item names and notes. That’s the zero-knowledge principle.
+## Account protection
 
-### What happens if the server is hacked?
+- **Two-factor authentication** with an app code and 10 backup codes. The owner can make it required for the whole team.
+- **Limited sign-in attempts**, so guessing passwords is blocked.
+- **Quick unlock** turns off after 3 failed attempts.
+- **Sessions**: every device is listed and any can be ended.
+- **Auto-lock** after inactivity.
+- **The clipboard** is cleared 30 seconds after copying.
+- **Verification code** to make sure a new member is really your colleague.
 
-An attacker only gets encrypted data. It can’t be decrypted without your master password: the key is derived with Argon2id, so even guessing simple passwords is very slow.
+## Control in the team
 
-### Why post-quantum encryption?
+- The [activity log](../team/log.md) shows who opened or copied a password and when.
+- [Change approval](../team/approvals.md) stops important entries from being changed or deleted without the responsible person knowing.
+- The [offboarding report](../team/members.md#offboarding-report) shows which passwords to change when someone leaves.
+- [Temporary access](../team/access.md#temporary-access) closes by itself.
 
-Encrypted traffic can be recorded today and attacked later with a quantum computer. ECDH P-256 + ML-KEM-768 key exchange protects sharing against that kind of attack too.
+## Where data is stored
 
-### What if I forget my master password?
+The server and database are hosted by Railway Corporation. Entries are stored there only encrypted, and backups are made regularly. We still recommend making your own copy now and then: [export to an encrypted file](../import/export.md).
 
-Use the recovery key Passtuck gives you at sign-up. We can’t reset your master password for you — which is exactly why nobody but you can read your data.
+## Open source
+
+Passtuck's code is open: anyone can check that encryption works exactly as described here. [Open source](../open-source.md)
+
+## Found a vulnerability?
+
+Email [security@passtuck.com](mailto:security@passtuck.com) or report privately on GitHub: open the **Security** tab of the [server repository](https://github.com/passtuck/backend-go) and choose **Report a vulnerability**. Please don't publish details until a fix is released. We confirm receipt within 3 business days.

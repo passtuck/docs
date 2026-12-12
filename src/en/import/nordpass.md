@@ -1,7 +1,7 @@
 ---
 title: "Import from NordPass"
 description: "NordPass exports all items as one CSV file. Logins, notes, cards and folders move over to Passtuck."
-head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Are NordPass Business items exported too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The export contains items you have access to. If the admin disabled export for the company, ask them to do the export.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a NordPass export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in NordPass after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your NordPass account.\"}}]}"]]
+head: [["script", {"type": "application/ld+json"}, "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Are NordPass Business items exported too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The export contains items you have access to. If the admin disabled export for the company, ask them to do the export.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to upload a NordPass export to Passtuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is read and encrypted right in your browser, before anything is sent to the server. Plain-text passwords never leave your device, and the server receives only ciphertext.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my passwords in NordPass after the move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your NordPass account.\"}}, {\"@type\": \"Question\", \"name\": \"Will items already in Passtuck change?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The import only adds new items to a new or selected folder. Existing items are never overwritten.\"}}, {\"@type\": \"Question\", \"name\": \"Can I import for the whole team at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.\"}}]}"]]
 ---
 
 # Import from NordPass
@@ -10,7 +10,7 @@ NordPass exports all items as one CSV file. Logins, notes, cards and folders mov
 
 **File:** `.csv` · ~2 min
 
-## How to export
+## How to export from NordPass
 
 1. **Open NordPass.** Open the NordPass desktop app or web version and sign in.
 2. **Settings.** Open Settings (the gear icon).
@@ -50,3 +50,12 @@ Yes. The file is read and encrypted right in your browser, before anything is se
 ### What happens to my passwords in NordPass after the move?
 
 Nothing: the import only copies items. We recommend using Passtuck alongside it for a few days, making sure everything is in place, and only then deleting your NordPass account.
+
+### Will items already in Passtuck change?
+
+No. The import only adds new items to a new or selected folder. Existing items are never overwritten.
+
+### Can I import for the whole team at once?
+
+Yes. Import into a team folder, and everyone with access to it sees the items right away. Permissions can be set for each folder separately.
+

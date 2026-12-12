@@ -22,19 +22,23 @@ Open `http://localhost:8080`. `npm run build` writes the static site into `src/.
 
 ## Structure
 
+The site is a user guide for people who use Passtuck. Technical documentation for developers lives in the README of each code repository.
+
 ```
 src/
-├── guide/      What Passtuck is and its features
-├── apps/       Desktop app, browser extension, Telegram bot
-├── import/     Import guides for every supported source
-├── security/   Security model and security policy
-├── faq/        Questions and answers
-├── dev/        Self-hosting, architecture, API, building the clients
+├── guide/      What Passtuck is, getting started
+├── vault/      Folders, entries, requests by link, password check, trash
+├── team/       Members, roles, access, change approval, activity log, settings
+├── account/    2FA, unlock, recovery, sessions, profile
+├── apps/       Web, desktop, browser extension, Telegram
+├── import/     Import guides for every source, export and backup
+├── security/   How Passtuck protects data
+├── plans.md, faq.md, open-source.md
 ├── en/         The same pages in English
 └── .vuepress/  Config, styles, logo, favicon, Open Graph image
 ```
 
-Every page has a `title` and `description` in its front matter: they become the page title, meta description and Open Graph tags. FAQ pages also carry `FAQPage` structured data. The sitemap and `robots.txt` are generated on build.
+Write for people, not developers: use the labels from the app interface, describe what to click and what happens, and keep code and internals out. Every page has a `title` and `description` in its front matter: they become the page title, meta description and Open Graph tags.
 
 ## Deploy
 
