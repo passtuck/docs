@@ -38,7 +38,7 @@ Every page has a `title` and `description` in its front matter: they become the 
 
 ## Deploy
 
-Every push to `main` builds the site and publishes it to GitHub Pages at `docs.passtuck.com` (`.github/workflows/deploy.yml`). In the repository settings choose **Pages → Source: GitHub Actions**, and point a `CNAME` record for `docs.passtuck.com` to `passtuck.github.io`.
+Railway builds the `Dockerfile` on every push to `main`: VuePress builds the site and nginx serves it (`nginx.conf.template`, port from `PORT`). Point `docs.passtuck.com` to the service in Railway → Settings → Networking.
 
 ## Contributing
 
