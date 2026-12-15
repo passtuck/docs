@@ -48,7 +48,10 @@ export default defineUserConfig({
     repo: 'passtuck',
     repoLabel: 'GitHub',
     contributors: false,
-    editLink: false,
+    editLink: true,
+    docsRepo: 'https://github.com/passtuck/docs',
+    docsBranch: 'main',
+    docsDir: 'src',
     themePlugins: {
       seo: { canonical: hostname, fallBackImage: `${hostname}/og.png`, author: { name: 'Passtuck', url: 'https://passtuck.com' } },
       sitemap: {},
@@ -56,9 +59,9 @@ export default defineUserConfig({
     locales: {
       '/': {
         selectLanguageName: 'Українська', selectLanguageText: 'Мова', navbar: navbar('/', uk), sidebar: sidebar('/', uk),
-        lastUpdatedText: 'Оновлено', prev: 'Назад', next: 'Далі', notFound: ['Такої сторінки немає'], backToHome: 'На головну', toggleColorMode: 'Тема', toggleSidebar: 'Меню', tip: 'Порада', warning: 'Увага', danger: 'Обережно',
+        lastUpdatedText: 'Оновлено', editLinkText: 'Редагувати сторінку на GitHub', prev: 'Назад', next: 'Далі', notFound: ['Такої сторінки немає'], backToHome: 'На головну', toggleColorMode: 'Тема', toggleSidebar: 'Меню', tip: 'Порада', warning: 'Увага', danger: 'Обережно',
       },
-      '/en/': { selectLanguageName: 'English', selectLanguageText: 'Language', navbar: navbar('/en/', en), sidebar: sidebar('/en/', en) },
+      '/en/': { editLinkText: 'Edit this page on GitHub', selectLanguageName: 'English', selectLanguageText: 'Language', navbar: navbar('/en/', en), sidebar: sidebar('/en/', en) },
     },
   }),
   plugins: [
