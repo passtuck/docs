@@ -10,7 +10,7 @@ The extension fills the username, password and 2FA code on sign-in pages, offers
 ## Install
 
 - **Firefox**: [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/passtuck/).
-- **Chrome** and Chromium browsers (Edge, Brave, Opera): coming soon. Until then use the [desktop app](./desktop.md) or the web app.
+- **Chrome** and Chromium browsers (Edge, Brave, Opera, Vivaldi): [Chrome Web Store](https://chromewebstore.google.com/detail/passtuck/kkhgcgggebfakojfkliecfleanmjfaah).
 
 ## Connect it to your account
 

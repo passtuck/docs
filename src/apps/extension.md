@@ -10,7 +10,7 @@ description: "Розширення Passtuck заповнює логіни й п�
 ## Встановити
 
 - **Firefox** — [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/passtuck/).
-- **Chrome** і браузери на Chromium (Edge, Brave, Opera) — версія з’явиться найближчим часом. Поки що користуйтеся [застосунком для комп’ютера](./desktop.md) чи веб-версією.
+- **Chrome** і браузери на Chromium (Edge, Brave, Opera, Vivaldi) — [Chrome Web Store](https://chromewebstore.google.com/detail/passtuck/kkhgcgggebfakojfkliecfleanmjfaah).
 
 ## Підключити до акаунта
 
