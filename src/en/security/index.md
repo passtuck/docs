@@ -52,7 +52,7 @@ The attacker gets only ciphertext. It can't be decrypted without users' master p
 
 ## Where data is stored
 
-The server and database are hosted by Railway Corporation. Entries are stored there only encrypted, and backups are made regularly. We still recommend making your own copy now and then: [export to an encrypted file](../import/export.md).
+The server and database are hosted by netcup GmbH (Germany, EU). Entries are stored there only encrypted, and backups are made regularly. We still recommend making your own copy now and then: [export to an encrypted file](../import/export.md).
 
 ## Open source
 
