@@ -29,6 +29,34 @@ The recovery key lets you set a new master password without losing data. You are
 
 The key is shown once. Copy it or download the `.txt`, print it or write it down and keep it away from your master password. Never show it to anyone.
 
+## Secret key
+
+The secret key is optional extra protection. It is a random string like `SK-XXXX-XXXX-…`, created on your device and mixed into your master password. If the Passtuck database is stolen after you turn it on, it can't be used to guess your password.
+
+**Turn it on:** **Settings → Password and authentication → Sign-in & 2FA → Secret key.** First create a [recovery key](#recovery-key) if you don't have one, and update the desktop app to version 1.0.3 or later.
+
+- **On devices where you are already signed in** there is nothing to enter: they get the key themselves.
+- **On a new device** enter your master password and the secret key. The key is needed only once.
+- **On a phone** it's easier to scan a QR code: click **Show key** on a device where you are signed in.
+
+### The secret key and the recovery key are different
+
+| | Secret key | Recovery key |
+|---|---|---|
+| Looks like | `SK-XXXX-…` | `XXXX-XXXX-…` |
+| When you need it | Signing in on a new device, with the password | You forgot the password or lost the secret key |
+| Can you see it again | Yes, in settings | No, you can only create a new one |
+
+### If you lose the secret key
+
+Look it up on any device where you are signed in: **Settings → Password and authentication → Sign-in & 2FA → Show key**. If there is no such device, get back in with the recovery key. If all devices, the secret key and the recovery key are lost, nobody can restore access.
+
+### What it doesn't protect from
+
+- Malware on your device: the key is stored there.
+- Tampered code of the web version. For maximum protection use the desktop app.
+- Old copies of the database made before you turned it on. If your password is weak, change it to a long one.
+
 ## Forgot your master password
 
 1. On the sign-in screen click **Forgot your master password?**

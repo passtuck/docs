@@ -41,6 +41,25 @@ If the page changed after you opened the popup, open the extension again.
 
 When you sign in or sign up on a site, the extension offers to **Save** the login or **Update** the password. Pick a folder and click **Save**. If your team has [change approval](../team/approvals.md) on, the entry is sent for approval.
 
+## Passkeys
+
+A passkey lets you sign in to a site without a password. The extension stores passkeys in Passtuck entries and signs in with them.
+
+- **Create.** When a site offers a passkey, a Passtuck window appears. Pick an existing entry or **New entry** and click **Save**.
+- **Sign in.** Pick the account in the Passtuck window or in the menu next to the username field.
+- **Use the browser, your phone or a security key.** Click **Another way**.
+- **Turn off.** Extension menu → **Passkeys in Passtuck**. The browser then handles passkeys.
+
+The private key is stored encrypted, like your passwords. A passkey works only on the site it was created for.
+
+Good to know:
+
+- for the site, an unlocked vault and your click count as identity verification. The extension doesn't ask for a fingerprint or PIN;
+- everyone who can see an entry in a shared folder can sign in with its passkey. Each sign-in is written to the log;
+- if your team has [change approval](../team/approvals.md) on, only people who approve changes can create a passkey. Otherwise the site would expect a key that isn't in the vault yet;
+- you can delete a passkey while editing the entry. Make sure you have another way to sign in to the site first;
+- JSON export includes passkeys, CSV doesn't. Passkeys can't be imported from other managers.
+
 ## Extension popup
 
 - search across all entries, filter by type and folder, sort (recent, by name, newest, oldest);

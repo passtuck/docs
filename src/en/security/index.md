@@ -36,6 +36,7 @@ The attacker gets only ciphertext. It can't be decrypted without users' master p
 ## Account protection
 
 - **Two-factor authentication** with an app code and 10 backup codes. The owner can make it required for the whole team.
+- **[Secret key](../account/recovery.md#secret-key)** (optional): without it, a stolen database can't be used to guess your master password.
 - **Limited sign-in attempts**, so guessing passwords is blocked.
 - **Quick unlock** turns off after 3 failed attempts.
 - **Sessions**: every device is listed and any can be ended.
