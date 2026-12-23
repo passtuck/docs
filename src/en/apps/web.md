@@ -14,7 +14,3 @@ There is no separate mobile app yet, but the web app is made for phones too: ope
 ## Without internet
 
 If the connection drops, Passtuck shows the last synced data. You can view and copy entries but not change them until the connection is back.
-
-## Your own server
-
-If your company runs Passtuck on its own server, click **Server → change** on the sign-in screen and enter its address. A remote server needs a secure `https://` connection.

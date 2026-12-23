@@ -57,10 +57,6 @@ Passtuck updates itself: it checks for a new version on start, after the compute
 
 Quit completely from the tray menu or with **Quit Passtuck** in the same section. The tray menu also offers update checks and a restart once a new version is downloaded.
 
-## Your own server
-
-By default the app works with `https://app.passtuck.com`. If your company runs Passtuck on its own server, change the address on the sign-in screen: **Server → change**.
-
 ## Where data is stored
 
 Entries are stored on the server encrypted and are decrypted only in the app's memory. Your computer keeps settings and encrypted data for quick unlock:

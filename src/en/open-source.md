@@ -16,6 +16,6 @@ All of Passtuck's code is open on [GitHub](https://github.com/passtuck). Anyone 
 
 The code is licensed under the [GNU AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html): you may use, study, change it and run it on your own server. Anyone who runs a modified version as a service for other people must publish its code under the same terms. The "Passtuck" name and logo are not covered by the license.
 
-How to run your own server and build the apps is described in each repository's README.
+How to build the apps is described in each repository's README.
 
 Found a bug? Open an issue in the right repository. Report vulnerabilities privately: [how to](./security/#found-a-vulnerability).
