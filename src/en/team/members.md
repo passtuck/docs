@@ -1,6 +1,6 @@
 ---
 title: "Members and invitations"
-description: "How to add a colleague to a Passtuck team by email or link, confirm a new member, remove someone and go through offboarding."
+description: "How to add a colleague to a Passtuck team by email or link, remove someone and go through offboarding."
 ---
 
 # Members and invitations
@@ -20,11 +20,11 @@ Team members are under **Team → Members**. People can be added by the owner an
 
 The link is valid for **7 days** and is shown once. The person opens it, signs in or signs up, and accepts the invitation.
 
-## Confirm a new member
+## When access opens
 
-Someone who accepts an invitation link first lands in **Awaiting confirmation** and sees a **verification code** on their screen. Ask them to read out the code (by phone or in person) and compare it with the code in the list. If it matches, click **Confirm**; if not, **Reject**.
+After accepting the invitation, the person sees the **Almost there** screen. Access opens by itself once someone with the **Add people** permission opens Passtuck: their app passes the team key to the new member. There is nothing to click.
 
-This way you make sure the access goes to your colleague and nobody swapped their key. Everyone can see their own code in **Settings → Profile → Verification code**.
+A link without an email works for anyone who gets it. If you don't send it in person, it is better to enter an email.
 
 ## Member list
 

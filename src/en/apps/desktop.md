@@ -57,9 +57,21 @@ Passtuck updates itself: it checks for a new version on start, after the compute
 
 Quit completely from the tray menu or with **Quit Passtuck** in the same section. The tray menu also offers update checks and a restart once a new version is downloaded.
 
+## Offline
+
+The app keeps an encrypted copy of the entries you can access on your computer and updates it while you are online.
+
+- If the connection drops, you can view, search and copy entries, and 2FA codes keep working. Entries can't be changed.
+- After a restart, the **master password** opens the copy (plus the secret key if you use one). A PIN or a 2FA code can't be checked without the server.
+- Once you're back online, the app signs in by itself and shows the changes. If you use 2FA, it asks you to sign in again.
+- Entries viewed offline are added to the team's activity log when the connection returns.
+- The copy opens for up to 30 days without contact with the server. If you are removed from a team, its entries leave the copy at the next sync.
+
+To turn it off: **Settings → Desktop app → Offline**. The copy is deleted right away.
+
 ## Where data is stored
 
-Entries are stored on the server encrypted and are decrypted only in the app's memory. Your computer keeps settings and encrypted data for quick unlock:
+Entries are stored on the server encrypted and are decrypted only in the app's memory. Your computer keeps settings, an encrypted copy of entries for offline use and encrypted data for quick unlock:
 
 - Windows: `%APPDATA%\Passtuck`
 - macOS: `~/Library/Application Support/Passtuck`

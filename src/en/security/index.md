@@ -42,7 +42,6 @@ The attacker gets only ciphertext. It can't be decrypted without users' master p
 - **Sessions**: every device is listed and any can be ended.
 - **Auto-lock** after inactivity.
 - **The clipboard** is cleared 30 seconds after copying.
-- **Verification code** to make sure a new member is really your colleague.
 
 ## Control in the team
 

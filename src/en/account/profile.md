@@ -1,6 +1,6 @@
 ---
 title: "Profile and appearance"
-description: "Passtuck profile settings: language, photo, verification code, Telegram, theme and site icons."
+description: "Passtuck profile settings: language, photo, Telegram, theme and site icons."
 ---
 
 # Profile and appearance
@@ -12,7 +12,6 @@ description: "Passtuck profile settings: language, photo, verification code, Tel
 - **Email**: used to sign in.
 - **Profile photo**: PNG, JPEG, WebP or GIF up to 10 MB, with cropping.
 - **Language**: Ukrainian or English. Stored in your account and used on all devices.
-- **Verification code**: read it out to an admin when they confirm you in a team. [Why](../team/members.md#confirm-a-new-member)
 - **Telegram**: connect the bot. [Details](../apps/telegram.md)
 - **Tour**: take the Passtuck introduction again.
 
